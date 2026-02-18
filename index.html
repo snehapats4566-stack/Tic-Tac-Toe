@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DUÉL — Tic Tac Toe</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Bebas+Neue&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <div class="bg-layer" aria-hidden="true">
+    <div class="bg-diamond bg-diamond--1"></div>
+    <div class="bg-diamond bg-diamond--2"></div>
+    <div class="bg-diamond bg-diamond--3"></div>
+    <div class="bg-lines"></div>
+  </div>
+  <div class="app" id="app">
+    <section class="screen screen--start active" id="screenStart" aria-label="Start screen">
+
+      <header class="start-header">
+        <div class="start-eyebrow">A Game of Wits</div>
+        <h1 class="start-title">
+          <span class="start-title__line">DUÉL</span>
+        </h1>
+        <div class="start-rule" aria-hidden="true">
+          <span></span><span class="start-rule__diamond">◆</span><span></span>
+        </div>
+        <p class="start-subtitle">Tic · Tac · Toe</p>
+      </header>
+
+      <div class="mode-select" role="group" aria-label="Select game mode">
+        <p class="mode-select__label">Choose your duel</p>
+        <div class="mode-cards">
+
+          <button class="mode-card" id="btnVsHuman" aria-label="Play against another person">
+            <div class="mode-card__icon" aria-hidden="true">
+              <span class="mc-x">✕</span>
+              <span class="mc-vs">vs</span>
+              <span class="mc-o">○</span>
+            </div>
+            <div class="mode-card__body">
+              <h2 class="mode-card__title">Two Players</h2>
+              <p class="mode-card__desc">Face a worthy opponent</p>
+            </div>
+          </button>
+
+          <button class="mode-card" id="btnVsCpu" aria-label="Play against the computer">
+            <div class="mode-card__icon" aria-hidden="true">
+              <span class="mc-x">✕</span>
+              <span class="mc-vs">vs</span>
+              <span class="mc-cpu">⚙</span>
+            </div>
+            <div class="mode-card__body">
+              <h2 class="mode-card__title">vs Machine</h2>
+              <p class="mode-card__desc">Challenge the automaton</p>
+            </div>
+          </button>
+
+        </div>
+      </div>
+
+      <footer class="start-footer">
+        <span>◈</span> Place three in a row to claim victory <span>◈</span>
+      </footer>
+
+    </section>
+
+    <!-- ══════════════════════════
+         GAME SCREEN
+    ══════════════════════════ -->
+    <section class="screen screen--game" id="screenGame" aria-label="Game screen">
+
+      <!-- Scoreboard -->
+      <div class="scoreboard" role="status" aria-live="polite">
+        <div class="score-player score-player--x" id="scoreX">
+          <div class="score-player__symbol" aria-hidden="true">✕</div>
+          <div class="score-player__name" id="nameX">Player X</div>
+          <div class="score-player__pts" id="ptsX" aria-label="X score: 0">0</div>
+        </div>
+
+        <div class="score-center">
+          <div class="score-center__divider" aria-hidden="true">◆</div>
+          <div class="score-draws" aria-label="Draws">
+            <span class="score-draws__num" id="ptsDraw">0</span>
+            <span class="score-draws__label">Draws</span>
+          </div>
+        </div>
+
+        <div class="score-player score-player--o" id="scoreO">
+          <div class="score-player__pts" id="ptsO" aria-label="O score: 0">0</div>
+          <div class="score-player__name" id="nameO">Player O</div>
+          <div class="score-player__symbol" aria-hidden="true">○</div>
+        </div>
+      </div>
+
+      <div class="turn-indicator" id="turnIndicator" role="status" aria-live="polite" aria-atomic="true">
+        <div class="turn-indicator__inner">
+          <span class="turn-label" id="turnLabel">Player X's Turn</span>
+          <span class="turn-pip" id="turnPip" aria-hidden="true"></span>
+        </div>
+        <div class="turn-bar">
+          <div class="turn-bar__fill" id="turnBar"></div>
+        </div>
+      </div>
+      <main class="board-wrap">
+        <div class="board" id="board" role="grid" aria-label="Tic Tac Toe game board">
+          <button class="cell" data-index="0" role="gridcell" aria-label="Row 1, Column 1. Empty"></button>
+          <button class="cell" data-index="1" role="gridcell" aria-label="Row 1, Column 2. Empty"></button>
+          <button class="cell" data-index="2" role="gridcell" aria-label="Row 1, Column 3. Empty"></button>
+          <button class="cell" data-index="3" role="gridcell" aria-label="Row 2, Column 1. Empty"></button>
+          <button class="cell" data-index="4" role="gridcell" aria-label="Row 2, Column 2. Empty"></button>
+          <button class="cell" data-index="5" role="gridcell" aria-label="Row 2, Column 3. Empty"></button>
+          <button class="cell" data-index="6" role="gridcell" aria-label="Row 3, Column 1. Empty"></button>
+          <button class="cell" data-index="7" role="gridcell" aria-label="Row 3, Column 2. Empty"></button>
+          <button class="cell" data-index="8" role="gridcell" aria-label="Row 3, Column 3. Empty"></button>
+
+        </div>
+
+        <!-- Win line overlay -->
+        <svg class="win-line" id="winLine" viewBox="0 0 300 300" aria-hidden="true">
+          <line id="winLineEl" x1="0" y1="0" x2="0" y2="0" />
+        </svg>
+      </main>
+
+      <!-- Action row -->
+      <div class="game-actions">
+        <button class="btn-ghost" id="btnNewRound" aria-label="Start a new round">New Round</button>
+        <button class="btn-ghost btn-ghost--menu" id="btnMenu" aria-label="Return to main menu">◂ Menu</button>
+      </div>
+
+    </section>
+
+    <!-- ══════════════════════════
+         RESULT SCREEN
+    ══════════════════════════ -->
+    <section class="screen screen--result" id="screenResult" aria-label="Result screen" aria-live="assertive">
+
+      <div class="result-inner">
+
+        <div class="result-ornament" aria-hidden="true">
+          <span></span><span>◆</span><span></span>
+        </div>
+
+        <div class="result-symbol" id="resultSymbol" aria-hidden="true"></div>
+
+        <h2 class="result-headline" id="resultHeadline">Victory</h2>
+        <p class="result-sub" id="resultSub">Player X has claimed the duel</p>
+
+        <div class="result-ornament result-ornament--bottom" aria-hidden="true">
+          <span></span><span>◆</span><span></span>
+        </div>
+
+        <div class="result-actions">
+          <button class="btn-primary" id="btnPlayAgain" aria-label="Play again">Play Again</button>
+          <button class="btn-secondary" id="btnResultMenu" aria-label="Return to menu">Menu</button>
+        </div>
+
+      </div>
+
+    </section>
+
+  </div><!-- /app -->
+
+  <script src="game.js"></script>
+</body>
+</html>
